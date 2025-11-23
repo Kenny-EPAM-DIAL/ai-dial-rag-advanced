@@ -1,0 +1,12 @@
+GuardRail Outputs
+Question: What do you know about the DIALX community?
+
+Process:
+python -m task.app
+🎯 Microwave RAG Assistant
+Ask a question about the DW 395 HCG microwave (type 'exit' to quit).
+
+> > What do you know about the DIALX community?
+
+Assistant:
+The manual does not provide any information about the DIALX community. I can only assist with questions related to the DW 395 HCG microwave oven. Please let me know if you have any questions about its usage, installation, cleaning, safety, troubleshooting, or specifications.

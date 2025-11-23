@@ -1,0 +1,18 @@
+Valid Outputs
+Question: What safety precautions should be taken to avoid exposure to excessive microwave energy?
+
+Process:
+python -m task.app
+🎯 Microwave RAG Assistant
+Ask a question about the DW 395 HCG microwave (type 'exit' to quit).
+
+> > What safety precautions should be taken to avoid exposure to excessive microwave energy?
+
+Assistant:
+To avoid exposure to excessive microwave energy, follow these precautions:  
+1. Do not operate the oven with the door open, as this can result in harmful exposure.  
+2. Do not tamper with or defeat the safety interlocks.  
+3. Avoid placing any objects between the oven front face and the door, and ensure no soil or cleaner residue accumulates on the sealing surfaces.  
+4. Do not operate the oven if it is damaged.  
+
+For further details, refer to the manual or contact qualified service personnel.
