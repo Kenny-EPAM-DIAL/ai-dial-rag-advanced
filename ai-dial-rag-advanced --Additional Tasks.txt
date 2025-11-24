@@ -1,0 +1,45 @@
+**Additional Tasks**
+There are 2 key questions you need to investigate:
+
+1. What happens when the database contains embeddings with 384 dimensions, but you search using an embedding with 385 dimensions?
+
+Investigation output:
+(Almost) every vector DB / library such as: Faiss, pgvector, Qdrant, etc. stores an index with a fixed dimensionality -- converts into contract when an index is created (i.e., "dim = 384").
+
+If I send a 385-dim query vector to an index with 384-contract value stored, the outputted response is almost always:
+ - Runtime error: "dimension mismatch: expected 384, received 385", or an error at the matrix-multiplication / dot-product step.
+
+ - No automatic adjustment: Sent response would not automatically perform vector trimmed action from 385 to 384 (or pad for vice versa scenarios).
+
+In reality, projects like ai-dial-rag-advanced, that means:
+ - Whatever code ingests documents and writes embeddings to storage and whatever code generates query embeddings for search must use the same model configuration (provider, model name, and dimensionality) setting.
+
+---
+
+2. What happens when you use text-embedding-3-small for context generation but 
+text-embedding-005 for search (both have 384 dimensions)?
+
+Investigation output:
+Reality check these models:
+ - text-embedding-3-small; (OpenAI) has a default dimension of 1536, though it can be reduced in some integrations via a dimension parameter.
+ - text-embedding-005; (Google Gemini / Vertex) has a default dimension of 768, and also supports lower dimensions such as 256, 512, etc.
+
+Overall, if I perform an action to make both 384-dim, the output-dimension settings each side would:
+ - Defines its own latent space (personal basis), even if force both to output 384-dim vectors, and the coordinates live in different spaces.
+ - Cosine similarity / dot product only makes sense when vectors come from the same model, or at least explicitly trained to share a common embedding space.
+
+If I embed my documents/chunks with text-embedding-3-small (384-dim), but embed queries with text-embedding-005 (384-dim), what exactly happens is:
+ - Vector DB sees matching dimensions = no error.
+ - Similarity scores translated into meaningless data due to different product.
+ - Retrieval quality will be impacted and unstable, with some "lucky" match but almost always random.
+
+In summary, everything "runs" properly, but the semantic search is effectively broken. How I would fix is for a given index, all embeddings (documents and queries) must origin/derive from the same model and config, period. In an event of model change (or even mere dimensionality), I would re-embed the corpus and rebuild the index every single time.
+
+
+
+
+
+
+
+
+
